@@ -1,17 +1,10 @@
 // lib/screens/weather_page.dart
 
 import 'package:flutter/material.dart';
-import 'home_page.dart';
-import 'map_page.dart';
-import 'mapping.dart';
-import 'task_page.dart';
-import 'add_task.dart';
-import 'settings_page.dart';
-import 'notifications_page.dart';
-import 'cropdata.dart';
-import 'calender_page.dart';
 
 class WeatherPage extends StatefulWidget {
+  const WeatherPage({super.key});
+
   @override
   _WeatherPageState createState() => _WeatherPageState();
 }
@@ -48,7 +41,7 @@ class _WeatherPageState extends State<WeatherPage> {
           children: [
             DrawerHeader(
               decoration: BoxDecoration(color: Colors.green[700]),
-              child: SizedBox.shrink(),
+              child: const SizedBox.shrink(),
             ),
             _drawerItem(context, 'Dashboard', '/'),
             _drawerItem(context, 'Layout Planning', '/map'),
@@ -68,16 +61,16 @@ class _WeatherPageState extends State<WeatherPage> {
         backgroundColor: Colors.white,
         elevation: 0.5,
         centerTitle: true,
-        title: Text('Weather', style: TextStyle(color: Colors.black)),
+        title: const Text('Weather', style: TextStyle(color: Colors.black)),
         leading: Builder(
           builder: (ctx) => IconButton(
-            icon: Icon(Icons.menu, color: Colors.black),
+            icon: const Icon(Icons.menu, color: Colors.black),
             onPressed: () => Scaffold.of(ctx).openDrawer(),
           ),
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.notifications_outlined, color: Colors.black),
+            icon: const Icon(Icons.notifications_outlined, color: Colors.black),
             onPressed: () => Navigator.pushNamed(context, '/notifications'),
           ),
           Padding(
@@ -90,28 +83,28 @@ class _WeatherPageState extends State<WeatherPage> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height: 16),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+          const SizedBox(height: 16),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
             child: Text('Today',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
           ),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           Center(
             child:
                 Icon(Icons.cloud_outlined, size: 100, color: Colors.blue[100]),
           ),
-          SizedBox(height: 8),
-          Center(
+          const SizedBox(height: 8),
+          const Center(
             child: Text('24°C',
                 style: TextStyle(fontSize: 48, fontWeight: FontWeight.bold)),
           ),
-          SizedBox(height: 4),
-          Center(
+          const SizedBox(height: 4),
+          const Center(
             child: Text('Partly Cloudy',
                 style: TextStyle(fontSize: 16, color: Colors.blueGrey)),
           ),
-          SizedBox(height: 24),
+          const SizedBox(height: 24),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Card(
@@ -122,13 +115,13 @@ class _WeatherPageState extends State<WeatherPage> {
                 padding: const EdgeInsets.all(16),
                 child: Stack(
                   children: [
-                    Align(
+                    const Align(
                       alignment: Alignment.topLeft,
                       child: Text('Planting Suggestions',
                           style: TextStyle(
                               fontSize: 16, fontWeight: FontWeight.w600)),
                     ),
-                    Align(
+                    const Align(
                       alignment: Alignment.topRight,
                       child: Icon(Icons.smart_toy_outlined),
                     ),
@@ -141,7 +134,7 @@ class _WeatherPageState extends State<WeatherPage> {
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8)),
                         ),
-                        child: Text('Apply Suggestion'),
+                        child: const Text('Apply Suggestion'),
                       ),
                     ),
                   ],
@@ -149,7 +142,7 @@ class _WeatherPageState extends State<WeatherPage> {
               ),
             ),
           ),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           Container(
             height: 120,
             color: Colors.green[600],
@@ -166,15 +159,15 @@ class _WeatherPageState extends State<WeatherPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(h['temp'],
-                          style: TextStyle(
+                          style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.bold)),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Icon(h['icon'], color: Colors.white),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Container(
                         padding:
-                            EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: selected
                             ? BoxDecoration(
                                 border: Border.all(color: Colors.white70),
@@ -182,7 +175,7 @@ class _WeatherPageState extends State<WeatherPage> {
                               )
                             : null,
                         child: Text(h['time'],
-                            style: TextStyle(color: Colors.white)),
+                            style: const TextStyle(color: Colors.white)),
                       ),
                     ],
                   ),

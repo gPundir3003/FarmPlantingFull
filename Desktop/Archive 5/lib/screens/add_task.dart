@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 
 
 class AddTaskPage extends StatefulWidget {
+  const AddTaskPage({super.key});
+
   @override
   _AddTaskPageState createState() => _AddTaskPageState();
 }
@@ -44,10 +46,10 @@ class _AddTaskPageState extends State<AddTaskPage> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0.5,
-        title: Text('Add Task', style: TextStyle(color: Colors.black)),
+        title: const Text('Add Task', style: TextStyle(color: Colors.black)),
         centerTitle: true,
-        leading: BackButton(color: Colors.black),
-        actions: [
+        leading: const BackButton(color: Colors.black),
+        actions: const [
           Padding(
             padding: EdgeInsets.only(right: 16),
             child: CircleAvatar(
@@ -58,15 +60,15 @@ class _AddTaskPageState extends State<AddTaskPage> {
       ),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Column(
             children: [
               // Title
-              Align(
+              const Align(
                   alignment: Alignment.centerLeft,
                   child: Text('Title',
                       style: TextStyle(fontWeight: FontWeight.w500))),
-              SizedBox(height: 6),
+              const SizedBox(height: 6),
               TextField(
                 controller: _titleController,
                 decoration: InputDecoration(
@@ -77,34 +79,34 @@ class _AddTaskPageState extends State<AddTaskPage> {
                       borderSide: BorderSide.none,
                       borderRadius: BorderRadius.circular(8)),
                   contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                 ),
               ),
 
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               // Date
-              Align(
+              const Align(
                   alignment: Alignment.centerLeft,
                   child: Text('Date',
                       style: TextStyle(fontWeight: FontWeight.w500))),
-              SizedBox(height: 6),
+              const SizedBox(height: 6),
               GestureDetector(
                 onTap: _pickDate,
                 child: Container(
                   width: double.infinity,
-                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
                   decoration: BoxDecoration(
                     color: Colors.grey[200],
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     dateText.isEmpty ? '' : dateText,
-                    style: TextStyle(fontSize: 16),
+                    style: const TextStyle(fontSize: 16),
                   ),
                 ),
               ),
 
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               // Start & End times
               Row(
                 children: [
@@ -112,50 +114,50 @@ class _AddTaskPageState extends State<AddTaskPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Start time',
+                        const Text('Start time',
                             style: TextStyle(fontWeight: FontWeight.w500)),
-                        SizedBox(height: 6),
+                        const SizedBox(height: 6),
                         GestureDetector(
                           onTap: () async {
                             final t = await _pickTime(_startTime);
                             if (t != null) setState(() => _startTime = t);
                           },
                           child: Container(
-                            padding: EdgeInsets.symmetric(
+                            padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 16),
                             decoration: BoxDecoration(
                               color: Colors.grey[200],
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child:
-                                Text(startText, style: TextStyle(fontSize: 16)),
+                                Text(startText, style: const TextStyle(fontSize: 16)),
                           ),
                         ),
                       ],
                     ),
                   ),
-                  SizedBox(width: 16),
+                  const SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('End Time',
+                        const Text('End Time',
                             style: TextStyle(fontWeight: FontWeight.w500)),
-                        SizedBox(height: 6),
+                        const SizedBox(height: 6),
                         GestureDetector(
                           onTap: () async {
                             final t = await _pickTime(_endTime);
                             if (t != null) setState(() => _endTime = t);
                           },
                           child: Container(
-                            padding: EdgeInsets.symmetric(
+                            padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 16),
                             decoration: BoxDecoration(
                               color: Colors.grey[200],
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child:
-                                Text(endText, style: TextStyle(fontSize: 16)),
+                                Text(endText, style: const TextStyle(fontSize: 16)),
                           ),
                         ),
                       ],
@@ -164,13 +166,13 @@ class _AddTaskPageState extends State<AddTaskPage> {
                 ],
               ),
 
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               // Description
-              Align(
+              const Align(
                   alignment: Alignment.centerLeft,
                   child: Text('Description',
                       style: TextStyle(fontWeight: FontWeight.w500))),
-              SizedBox(height: 6),
+              const SizedBox(height: 6),
               TextField(
                 controller: _descController,
                 maxLines: 4,
@@ -182,10 +184,10 @@ class _AddTaskPageState extends State<AddTaskPage> {
                       borderSide: BorderSide.none,
                       borderRadius: BorderRadius.circular(8)),
                   contentPadding:
-                      EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                 ),
               ),
-              Spacer(),
+              const Spacer(),
 
               // Save button
               SizedBox(
@@ -196,7 +198,7 @@ class _AddTaskPageState extends State<AddTaskPage> {
                     if (_titleController.text.trim().isEmpty) return;
                     Navigator.pop(context, {
                       'title': _titleController.text.trim(),
-                      'time': '${startText} – ${endText}',
+                      'time': '$startText – $endText',
                       'status': 'Not started',
                       'checked': false,
                       'description': _descController.text.trim(),
@@ -204,11 +206,11 @@ class _AddTaskPageState extends State<AddTaskPage> {
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.green[700],
-                    padding: EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12)),
                   ),
-                  child: Text('Save', style: TextStyle(fontSize: 16)),
+                  child: const Text('Save', style: TextStyle(fontSize: 16)),
                 ),
               ),
             ],

@@ -3,6 +3,8 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 class MappingPage extends StatefulWidget {
+  const MappingPage({super.key});
+
   @override
   _MappingPageState createState() => _MappingPageState();
 }
@@ -12,7 +14,7 @@ class _MappingPageState extends State<MappingPage> {
   final List<Polygon> _plots = [];
   final List<LatLng> _currentPoints = [];
 
-  List<bool> _layers = [true, false, false, false];
+  final List<bool> _layers = [true, false, false, false];
   int _activeTool = 2;
   int _navIndex = 1;
 
@@ -60,7 +62,7 @@ class _MappingPageState extends State<MappingPage> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      shape: RoundedRectangleBorder(
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       builder: (ctx) => Padding(
@@ -74,34 +76,34 @@ class _MappingPageState extends State<MappingPage> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Add Details', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-            SizedBox(height: 16),
+            const Text('Add Details', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 16),
             TextField(
               controller: nameCtrl,
               decoration: InputDecoration(
                 hintText: 'Name',
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
               ),
             ),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             TextField(
               controller: spacingCtrl,
               decoration: InputDecoration(
                 hintText: 'Spacing',
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
               ),
             ),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             TextField(
               controller: dateCtrl,
               readOnly: true,
               decoration: InputDecoration(
                 hintText: 'Planting Date',
-                suffixIcon: Icon(Icons.calendar_today),
+                suffixIcon: const Icon(Icons.calendar_today),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
               ),
               onTap: () async {
                 FocusScope.of(context).unfocus();
@@ -116,19 +118,19 @@ class _MappingPageState extends State<MappingPage> {
                 }
               },
             ),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             ElevatedButton(
               onPressed: () {
                 Navigator.of(ctx).pop();
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.green[700],
-                padding: EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
-              child: Text('Save', style: TextStyle(fontSize: 16)),
+              child: const Text('Save', style: TextStyle(fontSize: 16)),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
           ],
         ),
       ),
@@ -169,19 +171,19 @@ class _MappingPageState extends State<MappingPage> {
         ),
       ),
       appBar: AppBar(
-        title: Text('Mapping', style: TextStyle(color: Colors.black)),
+        title: const Text('Mapping', style: TextStyle(color: Colors.black)),
         centerTitle: true,
         backgroundColor: Colors.white,
         elevation: 0.5,
         leading: Builder(
           builder: (ctx) => IconButton(
-            icon: Icon(Icons.menu, color: Colors.black),
+            icon: const Icon(Icons.menu, color: Colors.black),
             onPressed: () => Scaffold.of(ctx).openDrawer(),
           ),
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.add, color: Colors.black),
+            icon: const Icon(Icons.add, color: Colors.black),
             onPressed: _showAddDetailsOverlay,
           ),
         ],
@@ -191,7 +193,7 @@ class _MappingPageState extends State<MappingPage> {
           FlutterMap(
             mapController: _mapController,
             options: MapOptions(
-              center: LatLng(-27.4698, 153.0251),
+              center: const LatLng(-27.4698, 153.0251),
               zoom: 16.0,
               onTap: (_, latlng) => _addPoint(latlng),
             ),
@@ -217,11 +219,11 @@ class _MappingPageState extends State<MappingPage> {
             child: Column(
               children: [
                 _toolButton(Icons.edit, 0),
-                SizedBox(height: 12),
+                const SizedBox(height: 12),
                 _toolButton(Icons.add_location_alt, 1),
-                SizedBox(height: 12),
+                const SizedBox(height: 12),
                 _toolButton(Icons.open_with, 2),
-                SizedBox(height: 12),
+                const SizedBox(height: 12),
                 _toolButton(Icons.undo, 3),
               ],
             ),

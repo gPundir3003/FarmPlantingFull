@@ -15,9 +15,7 @@ class Crop {
 
   factory Crop.fromJson(Map<String, dynamic> json) {
     final rawImage = json['image'] as String?;
-    final fixedImage = rawImage != null
-        ? rawImage.replaceFirst('http://127.0.0.1', 'http://10.0.2.2')
-        : null;
+    final fixedImage = rawImage?.replaceFirst('http://127.0.0.1', 'http://10.0.2.2');
 
     return Crop(
       id: json['id'] as int,

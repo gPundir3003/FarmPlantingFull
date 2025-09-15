@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class CalendarPage extends StatefulWidget {
+  const CalendarPage({super.key});
+
   @override
   _CalendarPageState createState() => _CalendarPageState();
 }
@@ -41,19 +43,19 @@ class _CalendarPageState extends State<CalendarPage> {
         elevation: 0.5,
         leading: Builder(
           builder: (ctx) => IconButton(
-            icon: Icon(Icons.menu, color: Colors.black),
+            icon: const Icon(Icons.menu, color: Colors.black),
             onPressed: () => Scaffold.of(ctx).openDrawer(),
           ),
         ),
-        title: Text('My Calendar', style: TextStyle(color: Colors.black)),
+        title: const Text('My Calendar', style: TextStyle(color: Colors.black)),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.notifications_outlined, color: Colors.black),
+            icon: const Icon(Icons.notifications_outlined, color: Colors.black),
             onPressed: () {},
           ),
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
+          const Padding(
+            padding: EdgeInsets.only(right: 12),
             child: CircleAvatar(
               backgroundColor: Colors.grey,
               child: Icon(Icons.person, color: Colors.white),
@@ -102,8 +104,8 @@ class _CalendarPageState extends State<CalendarPage> {
           const SizedBox(height: 16),
 
           // --- Placeholder task list ---
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text('Task List',
@@ -160,7 +162,9 @@ class _CalendarPageState extends State<CalendarPage> {
     ];
 
     // Pad trailing blanks so total %7==0
-    while (cells.length % 7 != 0) cells.add(const SizedBox.shrink());
+    while (cells.length % 7 != 0) {
+      cells.add(const SizedBox.shrink());
+    }
 
     // Chunk into rows of 7
     final rows = <TableRow>[];
@@ -188,12 +192,12 @@ class _CalendarPageState extends State<CalendarPage> {
           // Month + year
           Text(
             DateFormat.yMMMM().format(monthDate),
-            style: TextStyle(
+            style: const TextStyle(
                 fontSize: 20, fontWeight: FontWeight.w600, color: Colors.black),
           ),
           const SizedBox(height: 12),
           Table(
-            defaultColumnWidth: FlexColumnWidth(),
+            defaultColumnWidth: const FlexColumnWidth(),
             defaultVerticalAlignment: TableCellVerticalAlignment.middle,
             children: rows,
           ),

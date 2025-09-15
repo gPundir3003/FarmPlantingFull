@@ -5,7 +5,6 @@ import 'screens/mapping_page.dart'; // ✅ new import
 import 'screens/task_page.dart';
 import 'screens/settings_page.dart';
 import 'screens/notifications_page.dart';
-import 'screens/taskmanager.dart';
 
 void main() {
   runApp(OrefoxApp());

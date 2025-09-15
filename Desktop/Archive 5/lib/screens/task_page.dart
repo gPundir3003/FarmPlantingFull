@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 import 'add_task.dart';
 
 class TaskPage extends StatefulWidget {
+  const TaskPage({super.key});
+
   @override
   _TaskPageState createState() => _TaskPageState();
 }
@@ -86,28 +88,28 @@ class _TaskPageState extends State<TaskPage> {
         backgroundColor: Colors.white,
         elevation: 0.5,
         centerTitle: true,
-        title: Text('Task Manager', style: TextStyle(color: Colors.black)),
+        title: const Text('Task Manager', style: TextStyle(color: Colors.black)),
         leading: Builder(
           builder: (ctx) => IconButton(
-            icon: Icon(Icons.menu, color: Colors.black),
+            icon: const Icon(Icons.menu, color: Colors.black),
             onPressed: () => Scaffold.of(ctx).openDrawer(),
           ),
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.add, color: Colors.black),
+            icon: const Icon(Icons.add, color: Colors.black),
             onPressed: () async {
               final newTask = await Navigator.push<Map<String, dynamic>>(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => AddTaskPage(),
+                    builder: (_) => const AddTaskPage(),
                   ));
               if (newTask != null) {
                 setState(() => tasksToday.add(newTask));
               }
             },
           ),
-          Padding(
+          const Padding(
             padding: EdgeInsets.only(right: 12),
             child: CircleAvatar(
                 backgroundColor: Colors.grey,
@@ -116,11 +118,11 @@ class _TaskPageState extends State<TaskPage> {
         ],
       ),
 
-      backgroundColor: Color(0xFFF7F8F9),
+      backgroundColor: const Color(0xFFF7F8F9),
       body: Column(
         children: [
           _buildDateSelector(),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           _buildSegmentToggle(),
           Expanded(
               child: showToday ? _buildTodayTasks() : _buildUpcomingTasks()),
@@ -129,7 +131,7 @@ class _TaskPageState extends State<TaskPage> {
 
       // ── BOTTOM NAV ─────────────────────────────────────────────────────────
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Color(0xFFF7F8F9),
+        backgroundColor: const Color(0xFFF7F8F9),
         elevation: 0,
         currentIndex: 2,
         showSelectedLabels: false,
@@ -171,7 +173,7 @@ class _TaskPageState extends State<TaskPage> {
       height: 60,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         itemCount: weekDates.length,
         itemBuilder: (_, i) {
           final d = weekDates[i];
@@ -180,7 +182,7 @@ class _TaskPageState extends State<TaskPage> {
             onTap: () => setState(() => selectedDayIndex = i),
             child: Container(
               width: 60,
-              margin: EdgeInsets.symmetric(horizontal: 4),
+              margin: const EdgeInsets.symmetric(horizontal: 4),
               decoration: BoxDecoration(
                 color: selected ? Colors.green[700] : Colors.transparent,
                 borderRadius: BorderRadius.circular(12),
@@ -207,7 +209,7 @@ class _TaskPageState extends State<TaskPage> {
   // ── TODAY / UPCOMING PILL TOGGLE ─────────────────────────────────────────
   Widget _buildSegmentToggle() {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Container(
         height: 40,
         decoration: BoxDecoration(
@@ -253,19 +255,19 @@ class _TaskPageState extends State<TaskPage> {
   // ── TODAY TASKS LIST ─────────────────────────────────────────────────────
   Widget _buildTodayTasks() {
     return ListView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       itemCount: tasksToday.length,
       itemBuilder: (_, idx) {
         final t = tasksToday[idx];
         return GestureDetector(
           onTap: () => _showTaskDetails(t),
           child: Container(
-            margin: EdgeInsets.only(bottom: 16),
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+            margin: const EdgeInsets.only(bottom: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
             decoration: BoxDecoration(
               color: t['checked'] ? Colors.green[50] : Colors.white,
               borderRadius: BorderRadius.circular(12),
-              boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4)],
+              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4)],
             ),
             child: Row(
               children: [
@@ -282,10 +284,10 @@ class _TaskPageState extends State<TaskPage> {
                                   : TextDecoration.none,
                               color:
                                   t['checked'] ? Colors.grey : Colors.black)),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Row(children: [
-                        Icon(Icons.access_time, size: 16),
-                        SizedBox(width: 4),
+                        const Icon(Icons.access_time, size: 16),
+                        const SizedBox(width: 4),
                         Text(t['time']),
                       ]),
                     ],
@@ -302,13 +304,13 @@ class _TaskPageState extends State<TaskPage> {
                 GestureDetector(
                   onTap: () => _showStatusDialog(idx),
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: _statusColor(t['status']),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(t['status'],
-                        style: TextStyle(color: Colors.white, fontSize: 12)),
+                        style: const TextStyle(color: Colors.white, fontSize: 12)),
                   ),
                 ),
               ],
@@ -322,41 +324,41 @@ class _TaskPageState extends State<TaskPage> {
   // ── UPCOMING TASKS LIST ──────────────────────────────────────────────────
   Widget _buildUpcomingTasks() {
     return ListView(
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       children: upcomingTasks.entries.expand((entry) {
         return [
           // Date header
           Container(
             width: double.infinity,
             color: Colors.green,
-            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
             child: Text(entry.key,
-                style: TextStyle(
+                style: const TextStyle(
                     color: Colors.white, fontWeight: FontWeight.bold)),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
 
           // Tasks under that date
           ...entry.value.map((t) {
             return Container(
-              margin: EdgeInsets.only(bottom: 16),
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              margin: const EdgeInsets.only(bottom: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
-                boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4)],
+                boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4)],
               ),
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(t['title']!,
-                        style: TextStyle(
+                        style: const TextStyle(
                             fontWeight: FontWeight.w500, fontSize: 16)),
-                    SizedBox(height: 8),
+                    const SizedBox(height: 8),
                     Row(children: [
-                      Icon(Icons.access_time, size: 16),
-                      SizedBox(width: 4),
-                      Text(t['time']!, style: TextStyle(fontSize: 14)),
+                      const Icon(Icons.access_time, size: 16),
+                      const SizedBox(width: 4),
+                      Text(t['time']!, style: const TextStyle(fontSize: 14)),
                     ]),
                   ]),
             );
@@ -373,38 +375,38 @@ class _TaskPageState extends State<TaskPage> {
       builder: (_) => Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: Padding(
-          padding: EdgeInsets.all(20),
+          padding: const EdgeInsets.all(20),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Text(task['title'],
-                style: TextStyle(
+                style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
                     color: Colors.black)),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text(task['time'], style: TextStyle(color: Colors.grey[700])),
-              Text("Due in: 1 hr",
+              const Text("Due in: 1 hr",
                   style: TextStyle(
                       color: Colors.black, fontWeight: FontWeight.bold)),
             ]),
-            Divider(height: 24),
-            Align(
+            const Divider(height: 24),
+            const Align(
                 alignment: Alignment.centerLeft,
                 child: Text("Description",
                     style:
                         TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Text(task['description'],
-                style: TextStyle(fontSize: 16, color: Colors.black87)),
-            SizedBox(height: 24),
+                style: const TextStyle(fontSize: 16, color: Colors.black87)),
+            const SizedBox(height: 24),
             ElevatedButton(
               onPressed: () => Navigator.pop(context),
               style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green[700],
-                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
+                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 40),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8))),
-              child: Text("Done",
+              child: const Text("Done",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
             )
           ]),
@@ -419,11 +421,11 @@ class _TaskPageState extends State<TaskPage> {
       context: context,
       builder: (_) => AlertDialog(
         backgroundColor: Colors.grey[200],
-        title: Text('Change To:', textAlign: TextAlign.center),
+        title: const Text('Change To:', textAlign: TextAlign.center),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
           for (var status in ['Not started', 'In Progress', 'Completed'])
             Padding(
-              padding: EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.only(bottom: 8),
               child: ElevatedButton(
                 onPressed: () {
                   setState(() => tasksToday[idx]['status'] = status);
@@ -431,13 +433,13 @@ class _TaskPageState extends State<TaskPage> {
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _statusColor(status),
-                  shape: StadiumBorder(),
+                  shape: const StadiumBorder(),
                 ),
                 child: Text(status),
               ),
             ),
           TextButton(
-              onPressed: () => Navigator.pop(context), child: Text('Cancel')),
+              onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
         ]),
       ),
     );

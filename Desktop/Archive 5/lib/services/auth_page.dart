@@ -51,20 +51,20 @@ class _AuthPageState extends State<AuthPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Auth Test')),
+      appBar: AppBar(title: const Text('Auth Test')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            TextField(controller: _emailController, decoration: InputDecoration(labelText: 'Email')),
-            TextField(controller: _usernameController, decoration: InputDecoration(labelText: 'Username')),
-            TextField(controller: _passwordController, decoration: InputDecoration(labelText: 'Password'), obscureText: true),
-            SizedBox(height: 20),
+            TextField(controller: _emailController, decoration: const InputDecoration(labelText: 'Email')),
+            TextField(controller: _usernameController, decoration: const InputDecoration(labelText: 'Username')),
+            TextField(controller: _passwordController, decoration: const InputDecoration(labelText: 'Password'), obscureText: true),
+            const SizedBox(height: 20),
             ElevatedButton(
               onPressed: _registerAndLogin,
-              child: Text('Register & Login'),
+              child: const Text('Register & Login'),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Text(_message),
           ],
         ),

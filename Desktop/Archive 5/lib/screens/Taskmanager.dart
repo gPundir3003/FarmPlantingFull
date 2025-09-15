@@ -13,6 +13,8 @@ class TaskManagerToday extends StatelessWidget {
     'Not started': Colors.red,
   };
 
+  const TaskManagerToday({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,7 +32,7 @@ class TaskManagerToday extends StatelessWidget {
           _buildDateSelector(),
           ToggleButtons(
             borderRadius: BorderRadius.circular(10),
-            isSelected: [true, false],
+            isSelected: const [true, false],
             children: const [Text('Today'), Text('Upcoming')],
             onPressed: (_) {},
           ),
@@ -125,6 +127,8 @@ class TaskManagerUpcoming extends StatelessWidget {
     ],
   };
 
+  const TaskManagerUpcoming({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -141,7 +145,7 @@ class TaskManagerUpcoming extends StatelessWidget {
         children: [
           ToggleButtons(
             borderRadius: BorderRadius.circular(10),
-            isSelected: [false, true],
+            isSelected: const [false, true],
             children: const [Text('Today'), Text('Upcoming')],
             onPressed: (_) {},
           ),

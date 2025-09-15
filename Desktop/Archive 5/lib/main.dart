@@ -18,7 +18,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Check for existing JWT access token
-  final storage = FlutterSecureStorage();
+  const storage = FlutterSecureStorage();
   final token = await storage.read(key: 'access');
   final initialRoute = token != null ? '/' : '/login';
 
@@ -65,18 +65,18 @@ class OrefoxApp extends StatelessWidget {
       ),
       initialRoute: initialRoute,
       routes: {
-        '/': (ctx) => HomePage(),
+        '/': (ctx) => const HomePage(),
         '/login': (ctx) => const LoginScreen(),
         '/signup': (ctx) => const SignUpScreen(),
-        '/map': (ctx) => MapPage(),
-        '/mapping': (ctx) => MappingPage(),
-        '/tasks': (ctx) => TaskPage(),
-        '/add': (ctx) => AddTaskPage(),
-        '/settings': (ctx) => SettingsPage(),
-        '/notifications': (ctx) => NotificationsPage(),
-        '/cropdata': (ctx) => CropDataPage(),
-        '/calendar': (ctx) => CalendarPage(),
-        '/weather': (ctx) => WeatherPage(),
+        '/map': (ctx) => const MapPage(),
+        '/mapping': (ctx) => const MappingPage(),
+        '/tasks': (ctx) => const TaskPage(),
+        '/add': (ctx) => const AddTaskPage(),
+        '/settings': (ctx) => const SettingsPage(),
+        '/notifications': (ctx) => const NotificationsPage(),
+        '/cropdata': (ctx) => const CropDataPage(),
+        '/calendar': (ctx) => const CalendarPage(),
+        '/weather': (ctx) => const WeatherPage(),
       },
     );
   }

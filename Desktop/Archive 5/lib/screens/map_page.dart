@@ -4,19 +4,12 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:intl/intl.dart';
 
-import 'home_page.dart';
-import 'mapping.dart';
-import 'task_page.dart';
-import 'add_task.dart';
-import 'settings_page.dart';
-import 'notifications_page.dart';
-import 'cropdata.dart';
-import 'calender_page.dart';
-import 'weather_page.dart';
 
 enum DrawTool { point, rectangle, circle, pan }
 
 class MapPage extends StatefulWidget {
+  const MapPage({super.key});
+
   @override
   _MapPageState createState() => _MapPageState();
 }
@@ -69,7 +62,7 @@ class _MapPageState extends State<MapPage> {
   void _createCircle(LatLng center) {
     const radiusMeters = 100.0;
     const segments = 32;
-    final dist = Distance();
+    const dist = Distance();
     final pts = List<LatLng>.generate(segments, (i) {
       final theta = (i / segments) * 2 * math.pi;
       return dist.offset(center, radiusMeters, theta * 180 / math.pi);
@@ -109,7 +102,7 @@ class _MapPageState extends State<MapPage> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      shape: RoundedRectangleBorder(
+      shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
       builder: (ctx) => Padding(
         padding: EdgeInsets.only(
@@ -122,39 +115,39 @@ class _MapPageState extends State<MapPage> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Add Details',
+            const Text('Add Details',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             TextField(
               controller: nameCtrl,
               decoration: InputDecoration(
                 hintText: 'Name',
                 contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                 border:
                     OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
               ),
             ),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             TextField(
               controller: spacingCtrl,
               decoration: InputDecoration(
                 hintText: 'Spacing',
                 contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                 border:
                     OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
               ),
             ),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             TextField(
               controller: dateCtrl,
               readOnly: true,
               decoration: InputDecoration(
                 hintText: 'Planting Date',
-                suffixIcon: Icon(Icons.calendar_today),
+                suffixIcon: const Icon(Icons.calendar_today),
                 contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                 border:
                     OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
               ),
@@ -171,18 +164,18 @@ class _MapPageState extends State<MapPage> {
                 }
               },
             ),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             ElevatedButton(
               onPressed: () => Navigator.of(ctx).pop(),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.green[700],
-                padding: EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8)),
               ),
-              child: Text('Save', style: TextStyle(fontSize: 16)),
+              child: const Text('Save', style: TextStyle(fontSize: 16)),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
           ],
         ),
       ),
@@ -214,7 +207,7 @@ class _MapPageState extends State<MapPage> {
         child: ListView(padding: EdgeInsets.zero, children: [
           DrawerHeader(
             decoration: BoxDecoration(color: Colors.green[700]),
-            child: SizedBox.shrink(),
+            child: const SizedBox.shrink(),
           ),
           _drawerItem('Dashboard', '/'),
           _drawerItem('Layout Planning', '/map'),
@@ -239,20 +232,20 @@ class _MapPageState extends State<MapPage> {
                 children: [
                   Builder(
                     builder: (ctx) => IconButton(
-                      icon: Icon(Icons.menu, size: 28, color: Colors.black),
+                      icon: const Icon(Icons.menu, size: 28, color: Colors.black),
                       onPressed: () => Scaffold.of(ctx).openDrawer(),
                     ),
                   ),
-                  Spacer(),
-                  Text('Layout Planning',
+                  const Spacer(),
+                  const Text('Layout Planning',
                       style:
                           TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
                   IconButton(
-                      icon: Icon(Icons.add), onPressed: _showAddDetailsOverlay),
-                  SizedBox(width: 12),
+                      icon: const Icon(Icons.add), onPressed: _showAddDetailsOverlay),
+                  const SizedBox(width: 12),
                   CircleAvatar(
                     backgroundColor: Colors.grey[300],
-                    child: Icon(Icons.person, color: Colors.white),
+                    child: const Icon(Icons.person, color: Colors.white),
                   ),
                 ],
               ),
@@ -263,7 +256,7 @@ class _MapPageState extends State<MapPage> {
               child: FlutterMap(
                 mapController: _mapController,
                 options: MapOptions(
-                  center: LatLng(-27.4698, 153.0251),
+                  center: const LatLng(-27.4698, 153.0251),
                   zoom: 16.0,
                   onTap: (_, latlng) => _onMapTap(latlng),
                 ),
@@ -281,14 +274,14 @@ class _MapPageState extends State<MapPage> {
             // Tool and crop controls
             Container(
               color: Colors.grey[100],
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('My Tools',
+                  const Text('My Tools',
                       style:
                           TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 12),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -297,15 +290,15 @@ class _MapPageState extends State<MapPage> {
                       _toolButton(DrawTool.circle, Icons.circle_outlined),
                       _toolButton(DrawTool.pan, Icons.open_with),
                       IconButton(
-                          icon: Icon(Icons.clear, color: Colors.red),
+                          icon: const Icon(Icons.clear, color: Colors.red),
                           onPressed: _clearPlots),
                     ],
                   ),
-                  SizedBox(height: 24),
-                  Text('My Crops',
+                  const SizedBox(height: 24),
+                  const Text('My Crops',
                       style:
                           TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 12),
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
@@ -324,22 +317,22 @@ class _MapPageState extends State<MapPage> {
                       }).toList(),
                     ),
                   ),
-                  SizedBox(height: 16),
-                  TextField(
+                  const SizedBox(height: 16),
+                  const TextField(
                     decoration: InputDecoration(
                       labelText: 'Name',
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  SizedBox(height: 12),
-                  TextField(
+                  const SizedBox(height: 12),
+                  const TextField(
                     decoration: InputDecoration(
                       labelText: 'Spacing',
                       border: OutlineInputBorder(),
                     ),
                   ),
-                  SizedBox(height: 12),
-                  TextField(
+                  const SizedBox(height: 12),
+                  const TextField(
                     decoration: InputDecoration(
                       labelText: 'Planting Date',
                       border: OutlineInputBorder(),

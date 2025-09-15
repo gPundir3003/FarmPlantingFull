@@ -4,6 +4,8 @@ import 'package:http/http.dart' as http;
 import 'package:farmapp/models/crop.dart';
 
 class CropDataPage extends StatefulWidget {
+  const CropDataPage({super.key});
+
   @override
   _CropDataPageState createState() => _CropDataPageState();
 }
@@ -75,7 +77,7 @@ class _CropDataPageState extends State<CropDataPage> {
               controller: _searchCtrl,
               decoration: InputDecoration(
                 hintText: 'Search Crops',
-                prefixIcon: Icon(Icons.search),
+                prefixIcon: const Icon(Icons.search),
                 border:
                     OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
               ),

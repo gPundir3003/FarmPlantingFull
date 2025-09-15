@@ -5,7 +5,7 @@ class DashboardCard extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
 
-  DashboardCard({
+  const DashboardCard({super.key, 
     required this.title,
     required this.icon,
     required this.onTap,
@@ -18,7 +18,7 @@ class DashboardCard extends StatelessWidget {
       child: ListTile(
         leading: Icon(icon, color: Colors.green),
         title: Text(title),
-        trailing: Icon(Icons.arrow_forward_ios),
+        trailing: const Icon(Icons.arrow_forward_ios),
         onTap: onTap,
       ),
     );

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,12 +28,12 @@ class HomePage extends StatelessWidget {
           ],
         ),
       ),
-      backgroundColor: Color(0xFFF7F8F9),
+      backgroundColor: const Color(0xFFF7F8F9),
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(160),
+        preferredSize: const Size.fromHeight(160),
         child: SafeArea(
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             color: Colors.white,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -40,13 +42,13 @@ class HomePage extends StatelessWidget {
                   children: [
                     Builder(
                       builder: (context) => IconButton(
-                        icon: Icon(Icons.menu, size: 32),
+                        icon: const Icon(Icons.menu, size: 32),
                         onPressed: () => Scaffold.of(context).openDrawer(),
                       ),
                     ),
-                    SizedBox(width: 8),
+                    const SizedBox(width: 8),
                     IconButton(
-                      icon: Icon(Icons.notifications_none, size: 28),
+                      icon: const Icon(Icons.notifications_none, size: 28),
                       onPressed: () {
                         Navigator.pushNamed(context, '/notifications');
                       },
@@ -68,7 +70,7 @@ class HomePage extends StatelessWidget {
                   icon: CircleAvatar(
                     radius: 24,
                     backgroundColor: Colors.grey[300],
-                    child: Icon(Icons.person, color: Colors.white),
+                    child: const Icon(Icons.person, color: Colors.white),
                   ),
                 ),
               ],
@@ -77,11 +79,11 @@ class HomePage extends StatelessWidget {
         ),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
+            const Center(
               child: Text(
                 "Dashboard",
                 style: TextStyle(
@@ -91,10 +93,10 @@ class HomePage extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 24),
-            Text("My Plot",
+            const SizedBox(height: 24),
+            const Text("My Plot",
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             GestureDetector(
               onTap: () => Navigator.pushNamed(context, '/map'),
               child: Container(
@@ -102,11 +104,11 @@ class HomePage extends StatelessWidget {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20),
-                  image: DecorationImage(
+                  image: const DecorationImage(
                     image: AssetImage('assets/plot_map.jpg'),
                     fit: BoxFit.cover,
                   ),
-                  boxShadow: [
+                  boxShadow: const [
                     BoxShadow(
                       color: Colors.black12,
                       blurRadius: 8,
@@ -117,9 +119,9 @@ class HomePage extends StatelessWidget {
                 child: Align(
                   alignment: Alignment.bottomCenter,
                   child: Container(
-                    padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                    padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                     color: Colors.black.withOpacity(0.4),
-                    child: Text(
+                    child: const Text(
                       "Tap to view your plots",
                       style: TextStyle(
                         color: Colors.white,
@@ -130,30 +132,30 @@ class HomePage extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 24),
-            Text("Crop Growth",
+            const SizedBox(height: 24),
+            const Text("Crop Growth",
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             _placeholderRounded(
                 height: 180, label: "Crop Growth: Add your details"),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             Row(
               children: [
                 Expanded(
                     child: _placeholderRounded(
                         height: 100,
                         label: "Overall Growth: Add your details")),
-                SizedBox(width: 16),
+                const SizedBox(width: 16),
                 Expanded(
                     child: _placeholderRounded(
                         height: 100,
                         label: "Yield Projection: Add your details")),
               ],
             ),
-            SizedBox(height: 24),
-            Text("Pending Tasks",
+            const SizedBox(height: 24),
+            const Text("Pending Tasks",
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             GestureDetector(
               onTap: () => Navigator.pushNamed(context, '/tasks'),
               child: Container(
@@ -162,7 +164,7 @@ class HomePage extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
+                  boxShadow: const [
                     BoxShadow(
                       color: Colors.black12,
                       blurRadius: 10,
@@ -215,11 +217,11 @@ class HomePage extends StatelessWidget {
     return Container(
       height: height,
       width: double.infinity,
-      margin: EdgeInsets.only(bottom: 16),
+      margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
             color: Colors.black12,
             blurRadius: 10,

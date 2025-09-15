@@ -27,9 +27,9 @@ class DashboardPage extends StatelessWidget {
         toolbarHeight: 80,
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: Icon(Icons.menu, color: Colors.black),
+        leading: const Icon(Icons.menu, color: Colors.black),
         actions: [
-          Icon(Icons.notifications_none, color: Colors.black),
+          const Icon(Icons.notifications_none, color: Colors.black),
           const SizedBox(width: 16),
           CircleAvatar(backgroundColor: Colors.grey[300]),
           const SizedBox(width: 16),
@@ -95,9 +95,9 @@ class DashboardPage extends StatelessWidget {
                 color: Colors.grey[100],
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Column(
+              child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text("Pending Tasks",
                       style:
                           TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
@@ -147,7 +147,7 @@ class DashboardPage extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4)],
+          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4)],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

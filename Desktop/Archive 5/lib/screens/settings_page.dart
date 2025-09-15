@@ -6,7 +6,7 @@ class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   void _logout(BuildContext context) async {
-    final storage = FlutterSecureStorage();
+    const storage = FlutterSecureStorage();
 
     await storage.delete(key: 'access');
     await storage.delete(key: 'refresh');
@@ -49,11 +49,11 @@ class SettingsPage extends StatelessWidget {
                   onPressed: () {
                     // TODO: Implement Edit Profile functionality
                   },
-                  child: const Text("Edit Profile"),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.black,
                     foregroundColor: Colors.white,
                   ),
+                  child: const Text("Edit Profile"),
                 ),
               ],
             ),
@@ -118,10 +118,10 @@ class SettingsPage extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 100.0),
             child: ElevatedButton(
               onPressed: () => _logout(context),
-              child: const Text("Log out"),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.red[400],
               ),
+              child: const Text("Log out"),
             ),
           ),
 
@@ -135,10 +135,10 @@ class SettingsPage extends StatelessWidget {
                   const SnackBar(content: Text("Changes saved!")),
                 );
               },
-              child: const Text("Save"),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.green[700],
               ),
+              child: const Text("Save"),
             ),
           ),
 

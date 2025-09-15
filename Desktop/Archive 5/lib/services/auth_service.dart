@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class AuthService {
-  final _storage = FlutterSecureStorage();
+  const _storage = FlutterSecureStorage();
 
   // Use your Mac's local IP address so the Android emulator can reach the Django backend
   final String _baseUrl = 'http://192.168.1.103:8000';
